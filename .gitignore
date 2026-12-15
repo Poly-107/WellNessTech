@@ -61,6 +61,20 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Base local de WellnessTech (datos personales del prototipo)
+wellnesstech_local.db
+*.db
+*.db-journal
+
+# Temporales de trabajo y capturas de prueba
+_*.py
+_*.bmp
+_*.png
+test_temp.db
+
+# Logs de auditoría (no versionar: pueden contener RUT de usuarios)
+logs/
+
 # Flask stuff:
 instance/
 .webassets-cache

@@ -2,9 +2,9 @@ from importlib import import_module
 
 _MODELOS = {
     "Cliente": "cliente",
-    "DetallePedido": "detalle_pedido",
-    "Pedido": "pedido",
-    "Producto": "producto",
+    "Habito": "habito",
+    "CumplimientoHabito": "habito",
+    "AuditoriaAdmin": "auditoria",
 }
 
 __all__ = list(_MODELOS)

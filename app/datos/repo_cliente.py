@@ -1,39 +1,58 @@
-from ..modelos.cliente import Cliente
 from ..auxiliares import error_generico
+from ..modelos.cliente import Cliente
+
 
 def listado_clientes_habilitados():
-    clientes = Cliente.select().where(Cliente.cliente_habilitado == True)
-    return clientes
+    return list(Cliente.select().where(Cliente.cliente_habilitado == True).order_by(Cliente.id_cliente))
+
 
 def listado_clientes_deshabilitados():
-    clientes = Cliente.select().where(Cliente.cliente_habilitado == False)
-    return clientes
+    return list(Cliente.select().where(Cliente.cliente_habilitado == False).order_by(Cliente.id_cliente))
+
 
 def listado_clientes():
-    clientes = Cliente.select()
-    return clientes
+    return list(Cliente.select().order_by(Cliente.id_cliente))
+
 
 def guardar_cliente(cliente: Cliente):
     try:
-        nuevo_cliente = cliente.save()
-        return nuevo_cliente
+        cliente.save()
+        return 1
     except Exception as error:
-        print(f'{error_generico} {error}')
+        print(f"{error_generico} no se pudo guardar el cliente.")
+        print(f"Detalle: {type(error).__name__}")
+        return None
+
 
 def cliente_por_rut(rut):
+    if not isinstance(rut, str) or not rut.strip():
+        return None
     try:
-        cliente = Cliente.select().where(Cliente.rut_cliente == rut)
-        if cliente:
-            return cliente
+        return Cliente.select().where(Cliente.rut_cliente == rut.strip()).first()
     except Exception as error:
-        print(f'{error_generico} {error}')
+        print(f"{error_generico} no se pudo consultar el cliente ({type(error).__name__}).")
+        return None
 
-def cliente_por_id(id):
+
+def cliente_por_id(id_cliente):
+    if isinstance(id_cliente, bool) or not isinstance(id_cliente, int) or id_cliente <= 0:
+        return None
     try:
-        cliente = Cliente[id]
-        if cliente:
-            return cliente
-    except Cliente.DoesNotExist:
-        print('Cliente NO encontrado.')
+        return Cliente.get_or_none(Cliente.id_cliente == id_cliente)
     except Exception as error:
-        print(f'{error_generico} {error}')
+        print(f"{error_generico} no se pudo consultar el cliente ({type(error).__name__}).")
+        return None
+
+
+def cliente_por_correo(correo):
+    if not isinstance(correo, str) or not correo.strip():
+        return None
+    try:
+        return (
+            Cliente.select()
+            .where(Cliente.correo_cliente == correo.strip().lower())
+            .first()
+        )
+    except Exception as error:
+        print(f"{error_generico} no se pudo consultar el cliente ({type(error).__name__}).")
+        return None

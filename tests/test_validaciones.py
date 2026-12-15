@@ -1,41 +1,59 @@
-
-import unittest
 from decimal import Decimal
+import unittest
 
-from app.auxiliares import (
-    validar_nombre_producto,
-    validar_precio_producto,
-    validar_rut,
-    validar_sku_producto,
+from app.auxiliares.validaciones import (
+    validar_categoria_habito,
+    validar_contrasena,
+    validar_correo,
+    validar_frecuencia_habito,
+    validar_meta_habito,
 )
 
-class TestValidaciones(unittest.TestCase):
 
-    def test_rut_valido(self):
-        rut, mensaje = validar_rut("12.345.678-5")
-        self.assertEqual(rut, "12.345.678-5")
-        self.assertEqual(mensaje, "RUT válido")
+class TestValidacionesWellnessTech(unittest.TestCase):
 
-    def test_rut_invalido(self):
-        rut, mensaje = validar_rut("11.111.111-9")
-        self.assertEqual(rut, "")
-        self.assertEqual(mensaje, "RUT inválido")
+    def test_validar_correo_valido_y_limpio(self):
+        correo, mensaje = validar_correo("  Usuario@WellnessTech.CL  ")
+        self.assertEqual(correo, "usuario@wellnesstech.cl")
+        self.assertEqual(mensaje, "Formato de correo correcto")
 
-    def test_sku_producto_obligatorio_y_maximo(self):
-        self.assertIsNone(validar_sku_producto(" ")[0])
-        self.assertIsNone(validar_sku_producto("S" * 51)[0])
-        self.assertEqual(validar_sku_producto(" SKU-1 ")[0], "SKU-1")
+    def test_validar_correo_invalido(self):
+        correo, mensaje = validar_correo("correo-sin-arroba")
+        self.assertEqual(correo, "")
+        self.assertEqual(mensaje, "Formato de correo incorrecto")
 
-    def test_nombre_producto_obligatorio_y_maximo(self):
-        self.assertIsNone(validar_nombre_producto(" ")[0])
-        self.assertIsNone(validar_nombre_producto("N" * 256)[0])
-        self.assertEqual(validar_nombre_producto(" Teclado ")[0], "Teclado")
+    def test_validar_contrasena_minimo_ocho_caracteres(self):
+        valida, _ = validar_contrasena("Habitos2026!")
+        self.assertEqual(valida, "Habitos2026!")
 
-    def test_precio_producto_debe_ser_decimal_valido(self):
-        self.assertEqual(validar_precio_producto("12.50")[0], Decimal("12.50"))
-        for precio in ("", "-1", "1.234", "NaN", "100000000", "texto"):
-            with self.subTest(precio=precio):
-                self.assertIsNone(validar_precio_producto(precio)[0])
+        corta, _ = validar_contrasena("1234567")
+        self.assertIsNone(corta)
+
+    def test_validar_categoria_habito(self):
+        cat, _ = validar_categoria_habito("Salud")
+        self.assertEqual(cat, "salud")
+
+        invalida, _ = validar_categoria_habito("deportes_extremos")
+        self.assertIsNone(invalida)
+
+    def test_validar_frecuencia_habito(self):
+        freq, _ = validar_frecuencia_habito("diaria")
+        self.assertEqual(freq, "diaria")
+
+        invalida, _ = validar_frecuencia_habito("cada_dos_anos")
+        self.assertIsNone(invalida)
+
+    def test_validar_meta_habito(self):
+        meta, _ = validar_meta_habito("30")
+        self.assertEqual(meta, Decimal("30"))
+
+        cero, _ = validar_meta_habito("0")
+        self.assertIsNone(cero)
+
+        negativa, _ = validar_meta_habito("-5")
+        self.assertIsNone(negativa)
+
 
 if __name__ == "__main__":
     unittest.main()
+    

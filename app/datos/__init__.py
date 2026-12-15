@@ -1,35 +1,26 @@
 from importlib import import_module
 
-from .conexion import base_datos, database
+from .conexion import base_datos, database, es_modo_local
 
 _REPOSITORIOS = {
     "cliente_por_id": "repo_cliente",
     "cliente_por_rut": "repo_cliente",
+    "cliente_por_correo": "repo_cliente",
     "guardar_cliente": "repo_cliente",
     "listado_clientes": "repo_cliente",
     "listado_clientes_deshabilitados": "repo_cliente",
     "listado_clientes_habilitados": "repo_cliente",
-    "detalle_pedido_por_id": "repo_detalle_pedido",
-    "detalle_pedido_por_pedido": "repo_detalle_pedido",
-    "guardar_detalle_pedido": "repo_detalle_pedido",
-    "listado_detalle_pedidos": "repo_detalle_pedido",
-    "listado_detalle_pedidos_deshabilitados": "repo_detalle_pedido",
-    "listado_detalle_pedidos_habilitados": "repo_detalle_pedido",
-    "guardar_pedido": "repo_pedido",
-    "listado_pedidos": "repo_pedido",
-    "listado_pedidos_deshabilitados": "repo_pedido",
-    "listado_pedidos_habilitados": "repo_pedido",
-    "pedido_por_id": "repo_pedido",
-    "pedido_por_rut_cliente": "repo_pedido",
-    "guardar_producto": "repo_producto",
-    "listado_productos": "repo_producto",
-    "listado_productos_deshabilitados": "repo_producto",
-    "listado_productos_habilitados": "repo_producto",
-    "producto_por_id": "repo_producto",
-    "producto_por_sku": "repo_producto",
+    "guardar_habito": "repo_habito",
+    "habito_por_id": "repo_habito",
+    "habito_por_nombre": "repo_habito",
+    "eliminar_habito": "repo_habito",
+    "listado_habitos": "repo_habito",
+    "guardar_cumplimiento": "repo_habito",
+    "listado_cumplimientos": "repo_habito",
+    "eliminar_cumplimiento": "repo_habito",
 }
 
-__all__ = ["base_datos", "database", *_REPOSITORIOS]
+__all__ = ["base_datos", "database", "es_modo_local", *_REPOSITORIOS]
 
 
 def __getattr__(nombre):

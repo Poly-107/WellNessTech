@@ -1,14 +1,42 @@
-from .nego_cliente import cargar_clientes,cargar_cliente, crear_cliente, modificar_cliente
-from .nego_detalle_pedido import (
-    cargar_detalle_pedido_por_pedido,
-    cargar_detalle_pedidos,
-    crear_detalle_pedido,
-    modificar_detalle_pedido,
+from .nego_cliente import (
+    autenticar_cliente,
+    cambiar_estado_cuenta,
+    cargar_cliente,
+    cargar_clientes,
+    crear_cliente,
+    es_administrador,
+    existe_algun_cliente,
+    listar_usuarios_admin,
+    modificar_cliente,
+    obtener_mensaje_bloqueo,
 )
-from .nego_pedido import (
-    cargar_pedidos,
-    cargar_pedidos_cliente,
-    crear_pedido,
-    modificar_pedido,
+from .nego_auditoria import listar_auditoria, registrar_auditoria
+from .seguridad_acceso import (
+    reiniciar_estado_acceso,
+    esta_bloqueado,
+    intentos_fallidos_restantes,
+    registrar_intento_fallido,
+    registrar_intento_exitoso,
 )
-from .nego_producto import cargar_productos, crear_producto, modificar_producto
+from .nego_habito import (
+    calcular_avance_diario,
+    calcular_avance_meta_objetivo,
+    calcular_porcentaje_cumplimiento,
+    calcular_rachas,
+    cambiar_estado_habito,
+    crear_habito,
+    eliminar_habito,
+    es_fecha_retroactiva_valida,
+    generar_resumen_semanal,
+    listar_habitos,
+    obtener_habito,
+    obtener_logros_racha,
+    obtener_mensaje_motivacional,
+    obtener_rachas_habito,
+    obtener_resumen_habito,
+    obtener_resumen_semanal_cliente,
+    obtener_vista_hoy,
+    puede_cambiar_estado_habito,
+    quitar_cumplimiento,
+    registrar_cumplimiento,
+)
